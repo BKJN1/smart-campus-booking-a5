@@ -133,16 +133,17 @@ describe('Issue #2: duration feedback (0 / 120 / 121 minutes)', () => {
   });
 });
 
-// Rule-order and boundary tests added in review follow-up: AC3 (blocked) must win over AC4 (overlap),
-// and a negative start must be rejected by the AC1 range check.
+// Rule-order and boundary tests added in review follow-up. The blocked-room rule is checked before the
+// overlap rule (AC3 and AC4 in this repo's AGENTS.md list), and a negative start must be rejected by
+// the range check (AC1).
 describe('Rule order and range boundaries', () => {
-  test('T29 (AC3/AC4) blocked room that also overlaps a booking: the blocked message wins', () => {
+  test('T29 (rule order) blocked-room rule is checked before the overlap rule: a blocked room that also overlaps gets the blocked message', () => {
     const r = run(make({ start: 630, end: 690, blocked: true }));
     expect(r.available).toBe(false);
     expect(r.reason).toBe('This room is currently blocked and cannot be booked.');
   });
-  test('T30 (AC1) start of -1 is outside 0-1440 and is rejected with the range message', () => {
-    const r = run(make({ start: -1, end: 30, now: -5 }));
+  test('T30 (range) start of -1 is outside 0-1440 and is rejected with the range message', () => {
+    const r = run(make({ start: -1, end: 30 }));
     expect(r.available).toBe(false);
     expect(r.reason).toBe('Times must be within 0–1440 (00:00–24:00).');
   });
