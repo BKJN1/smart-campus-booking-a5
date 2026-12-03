@@ -1,7 +1,7 @@
 # Practice 13 report: team workflow, issues, PR and review (Smart Campus)
 
 ## 0. Identification
-- AI tool: **Claude Code** (Claude desktop app, Code tab). Main session model: **claude-sonnet-5-5**. Sub-agent reviewers: Claude Code `Explore` agents (read-only, no edit tools); their exact model id is not reported by the tool. App version not captured (a global npm package `@anthropic-ai/claude-code@2.1.325` is installed on the machine).
+- AI tool: **Claude Code** (Claude desktop app, Code tab). Main session model: **claude-sonnet-5-5**. Sub-agent reviewers: Claude Code `Explore` agents (read-only, no edit tools); their exact model id is not reported by the tool. Version: `claude --version` on this machine reports **2.1.332** (checked 2026-12-03); the version embedded in the desktop app is not shown by the app, so it is not verified.
 - Class slot: Thursday, 14:00-17:00. Date of this work: 2026-12-03.
 - Repository: https://github.com/BKJN1/smart-campus-booking-a5 (public).
 
