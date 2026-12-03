@@ -80,3 +80,37 @@ describe('M1 regression: AC1 requires whole minutes (R-01/R-02)', () => {
     expect(r.reason).toMatch(/whole minutes/);
   });
 });
+
+// Issue #2: regression tests for the duration feedback introduced in Issue #1.
+// T07 above only matches /120 minutes/; these pin the full wording and the 0/120/121 boundaries.
+describe('Issue #2: duration feedback (0 / 120 / 121 minutes)', () => {
+  test('T22 (AC2) 121 minutes: rejected, reason names duration, limit, excess (singular) and latest end', () => {
+    const r = run(make({ start: 660, end: 781 }));
+    expect(r.available).toBe(false);
+    expect(r.reason).toBe(
+      'Booking duration is 121 minutes; the maximum is 120 minutes. ' +
+        'Shorten it by 1 minute (latest end time for this start: 13:00).',
+    );
+  });
+  test('T23 (AC2) 140 minutes: plural excess', () => {
+    const r = run(make({ start: 660, end: 800 }));
+    expect(r.available).toBe(false);
+    expect(r.reason).toContain('Booking duration is 140 minutes');
+    expect(r.reason).toContain('Shorten it by 20 minutes');
+    expect(r.reason).toContain('13:00');
+  });
+  test('T24 (AC2) 120 minutes is accepted and carries no duration complaint', () => {
+    const r = run(make({ start: 660, end: 780 }));
+    expect(r.available).toBe(true);
+    expect(r.reason).not.toMatch(/duration/i);
+  });
+  test('T25 (AC1) 0 minutes keeps the existing start/end message', () => {
+    const r = run(make({ start: 660, end: 660 }));
+    expect(r.available).toBe(false);
+    expect(r.reason).toBe('Start time must be earlier than end time.');
+  });
+  test('T26 (AC2) latest end time follows the start (not a fixed value)', () => {
+    const r = run(make({ start: 700, end: 821, bookings: [] }));
+    expect(r.reason).toContain('latest end time for this start: 13:40');
+  });
+});
