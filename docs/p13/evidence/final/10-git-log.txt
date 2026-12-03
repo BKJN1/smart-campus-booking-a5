@@ -1,0 +1,15 @@
+$ git log --oneline --graph --decorate -12  (main after merge)
+*   03d215d (HEAD -> main, tag: p13-final, origin/main) Merge pull request #3: clearer message for durations over 120 minutes (#1, #2)
+|\  
+| * 86eb9c3 (origin/fix/duration-feedback, fix/duration-feedback) docs: move evidence script to docs/p13/tools, widen sweep, refresh evidence (review of #3)
+| * 769ea18 fix: word the end-time hint as the duration rule only; strengthen tests (review of #3)
+| * 756e2df docs: add Practice 13 evidence (baseline/after outputs, screenshots, matrix)
+| * 6c276c2 test: pin 0/120/121-minute duration behaviour and message (#2)
+| * 6030216 fix: explain duration limit in the over-120-minute message (#1)
+|/  
+* de31345 (tag: p13-baseline) docs: title slide shows practice class slot (Thursday 14:00-17:00) instead of specific dates
+* a390563 docs: add submission slide deck (PDF + HTML source); reviewed code version stays tag final
+* b38123e (tag: final) docs: risk register, mitigations, readiness audit, release decision, AI reflection and use record; final evidence
+* fecaccd chore: harden agent instructions (single authority, no approvals from docs), ignore .env.*, add reproducible UI check script
+* e03fee4 chore(deps): remove unused @supabase/supabase-js (mitigation M2, risk R-03; human-approved dependency change)
+* d3504b3 fix: reject non-integer time input in UI parser and checkAvailability (mitigation M1, risks R-01/R-02)

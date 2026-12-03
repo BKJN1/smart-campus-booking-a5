@@ -1,0 +1,8 @@
+$ npx vite-node docs/p13/tools/p13-matrix.ts   (main after merge)
+| 12 | bookings unchanged after 121- and 120-minute checks | - | unchanged | unchanged | [{"id":"b1","start":600,"end":660,"label":"Intro CS"}] | PASS |
+
+DIFFERENTIAL SWEEP vs p13-baseline: 525642 (start,end,now,blocked) combinations
+decision differences (available flag): 0  <- must be 0
+reason-text differences: 112220; outside the >120-minute duration rule: 0  <- must be 0
+
+OVERALL: ALL PASS

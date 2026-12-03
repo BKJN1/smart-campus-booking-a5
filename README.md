@@ -19,6 +19,8 @@ Used for **Software Engineering Assignment #05**. Baseline = tag [`baseline`](..
 | AI reflection / AI-use record | [docs/AI_REFLECTION.md](docs/AI_REFLECTION.md), [docs/AI_USE_RECORD.md](docs/AI_USE_RECORD.md) |
 | Raw command output | [docs/evidence/](docs/evidence/) |
 
+**Practice 13 (team workflow: issues, branch, PR, review):** see [docs/p13/REPORT.md](docs/p13/REPORT.md). Baseline tag `p13-baseline`, reviewed code tag `p13-final`.
+
 ## Quick start
 ```bash
 npm ci            # install exactly what package-lock.json pins (Node 24.x)
