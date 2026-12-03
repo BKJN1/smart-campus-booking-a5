@@ -1,4 +1,4 @@
-$ npx vitest run --reporter=verbose   (AFTER change)
+$ npx vitest run --reporter=verbose   (after review changes)
 
  RUN  v3.2.7 C:/Users/RBk/Downloads/A5_Bekezhan_Argin/smart-campus-booking
 
@@ -32,19 +32,21 @@ $ npx vitest run --reporter=verbose   (AFTER change)
  ✓ src/lib/booking.test.ts > AC5 regression for BUG-B (in-place sort) > T19 (AC5) bookings given out of order are not reordered 0ms
  ✓ src/lib/booking.test.ts > M1 regression: AC1 requires whole minutes (R-01/R-02) > T20 (AC1) fractional start is rejected, not silently accepted 0ms
  ✓ src/lib/booking.test.ts > M1 regression: AC1 requires whole minutes (R-01/R-02) > T21 (AC1) non-finite current time is rejected 0ms
- ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T22 (AC2) 121 minutes: rejected, reason names duration, limit, excess (singular) and latest end 0ms
- ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T23 (AC2) 140 minutes: plural excess 0ms
- ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T24 (AC2) 120 minutes is accepted and carries no duration complaint 0ms
+ ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T22 (AC2) 121 minutes: rejected, reason names duration, limit, excess (singular) and the 120-minute end 0ms
+ ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T23 (AC2) 140 minutes: plural excess, exact wording 0ms
+ ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T24 (AC2) 120 minutes is accepted with the normal success message 0ms
  ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T25 (AC1) 0 minutes keeps the existing start/end message 0ms
- ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T26 (AC2) latest end time follows the start (not a fixed value) 0ms
+ ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T26 (AC2) the 120-minute end follows the start (not a fixed value) 0ms
+ ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T27 (AC2/AC4) 121 minutes in a blocked room: duration message still comes first (precedence unchanged) 0ms
+ ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T28 (AC2) the hint describes the duration rule only: 570-691 gets the duration message although 570-690 overlaps 0ms
  ✓ src/components/resultStatus.test.ts > result status view (Task 3 refactor) > S01 null result is pending ("Awaiting input") 1ms
  ✓ src/components/resultStatus.test.ts > result status view (Task 3 refactor) > S02 available result maps to the green "Available" view 0ms
  ✓ src/components/resultStatus.test.ts > result status view (Task 3 refactor) > S03 rejected result maps to the red "Unavailable" view 0ms
  ✓ src/components/resultStatus.test.ts > result status view (Task 3 refactor) > S04 every status has a complete view 1ms
 
  Test Files  3 passed (3)
-      Tests  39 passed (39)
-   Start at  14:43:34
-   Duration  1.10s (transform 112ms, setup 0ms, collect 226ms, tests 13ms, environment 0ms, prepare 338ms)
+      Tests  41 passed (41)
+   Start at  14:48:21
+   Duration  1.05s (transform 107ms, setup 0ms, collect 226ms, tests 13ms, environment 1ms, prepare 330ms)
 
 [exit code: 0]

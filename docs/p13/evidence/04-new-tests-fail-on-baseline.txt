@@ -1,42 +1,16 @@
-$ npx vitest run   (NEW TESTS vs OLD CODE: src change temporarily stashed)
- ✓ src/lib/time.test.ts (9 tests) 4ms
-   ✓ checkAvailability decisions > T01 (AC4) touching after: starts exactly when booking ends 1ms
-   ✓ checkAvailability decisions > T02 (AC1) starts at now: must start strictly after now 0ms
-   ✓ checkAvailability decisions > T03 (AC1) zero duration is not a booking 0ms
-   ✓ checkAvailability decisions > T04 (AC1) reversed interval is invalid 0ms
-   ✓ checkAvailability decisions > T05 (AC1) ends after the end of the day (1440) 0ms
-   ✓ checkAvailability decisions > T06 (AC2) exactly 120 minutes is allowed 0ms
-   ✓ checkAvailability decisions > T07 (AC2) 121 minutes exceeds the maximum 0ms
-   ✓ checkAvailability decisions > T08 (AC4) touching before: ends exactly when booking starts 0ms
-   ✓ checkAvailability decisions > T09 (AC4) partial overlap 0ms
-   ✓ checkAvailability decisions > T10 (AC4) candidate contains the existing booking 0ms
-   ✓ checkAvailability decisions > T11 (AC4) candidate inside the existing booking 0ms
-   ✓ checkAvailability decisions > T12 (AC4) identical interval 0ms
-   ✓ checkAvailability decisions > T13 (AC3) blocked room is rejected even without a conflict 0ms
-   ✓ checkAvailability decisions > T14 (AC4) no existing bookings: nothing to overlap 0ms
-   ✓ checkAvailability decisions > T15 (AC1) own case: one minute after now is the smallest valid start 0ms
-   ✓ checkAvailability decisions > T16 (AC1/AC2) own case: ends exactly at 1440 and lasts exactly 120 minutes 0ms
-   ✓ checkAvailability decisions > T18 (AC1) own case: missing (NaN) current time must never give Available (Practice #06 cleanup 2) 0ms
-   ✓ AC5 data preservation > T17 (AC5) existing bookings stay unchanged after repeated checks 1ms
-   ✓ AC5 regression for BUG-B (in-place sort) > T19 (AC5) bookings given out of order are not reordered 0ms
-   ✓ M1 regression: AC1 requires whole minutes (R-01/R-02) > T20 (AC1) fractional start is rejected, not silently accepted 0ms
-   ✓ M1 regression: AC1 requires whole minutes (R-01/R-02) > T21 (AC1) non-finite current time is rejected 0ms
-   × Issue #2: duration feedback (0 / 120 / 121 minutes) > T22 (AC2) 121 minutes: rejected, reason names duration, limit, excess (singular) and latest end 8ms
-   × Issue #2: duration feedback (0 / 120 / 121 minutes) > T23 (AC2) 140 minutes: plural excess 1ms
-   ✓ Issue #2: duration feedback (0 / 120 / 121 minutes) > T24 (AC2) 120 minutes is accepted and carries no duration complaint 0ms
-   ✓ Issue #2: duration feedback (0 / 120 / 121 minutes) > T25 (AC1) 0 minutes keeps the existing start/end message 0ms
-   × Issue #2: duration feedback (0 / 120 / 121 minutes) > T26 (AC2) latest end time follows the start (not a fixed value) 1ms
- ✓ src/components/resultStatus.test.ts (4 tests) 3ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T22 (AC2) 121 minutes: rejected, reason names duration, limit, excess (singular) and latest end
-AssertionError: expected 'Booking duration cannot exceed 120 mi…' to be 'Booking duration is 121 minutes; the …' // Object.is equality
-Expected: "Booking duration is 121 minutes; the maximum is 120 minutes. Shorten it by 1 minute (latest end time for this start: 13:00)."
-Received: "Booking duration cannot exceed 120 minutes."
- FAIL  src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T23 (AC2) 140 minutes: plural excess
-AssertionError: expected 'Booking duration cannot exceed 120 mi…' to contain 'Booking duration is 140 minutes'
-Expected: "Booking duration is 140 minutes"
-Received: "Booking duration cannot exceed 120 minutes."
- FAIL  src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T26 (AC2) latest end time follows the start (not a fixed value)
-AssertionError: expected 'Booking duration cannot exceed 120 mi…' to contain 'latest end time for this start: 13:40'
-Expected: "latest end time for this start: 13:40"
-(stash restored:  1 file changed, 10 insertions(+), 2 deletions(-))
+$ npx vitest run   (CURRENT tests T22-T28 against BASELINE src/lib/booking.ts from tag p13-baseline)
+ × src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T22 (AC2) 121 minutes: rejected, reason names duration, limit, excess (singular) and the 120-minute end 8ms
+ × src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T23 (AC2) 140 minutes: plural excess, exact wording 1ms
+ ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T24 (AC2) 120 minutes is accepted with the normal success message 0ms
+ ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T25 (AC1) 0 minutes keeps the existing start/end message 0ms
+ × src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T26 (AC2) the 120-minute end follows the start (not a fixed value) 1ms
+ × src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T27 (AC2/AC4) 121 minutes in a blocked room: duration message still comes first (precedence unchanged) 1ms
+ × src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T28 (AC2) the hint describes the duration rule only: 570-691 gets the duration message although 570-690 overlaps 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T22 (AC2) 121 minutes: rejected, reason names duration, limit, excess (singular) and the 120-minute end
+ FAIL  src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T23 (AC2) 140 minutes: plural excess, exact wording
+ FAIL  src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T26 (AC2) the 120-minute end follows the start (not a fixed value)
+ FAIL  src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T27 (AC2/AC4) 121 minutes in a blocked room: duration message still comes first (precedence unchanged)
+ FAIL  src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T28 (AC2) the hint describes the duration rule only: 570-691 gets the duration message although 570-690 overlaps
+ Test Files  1 failed | 2 passed (3)
+      Tests  5 failed | 36 passed (41)
