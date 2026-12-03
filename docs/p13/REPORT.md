@@ -5,13 +5,17 @@
 - Class slot: Thursday, 14:00-17:00. Date of this work: 2026-12-03.
 - Repository: https://github.com/BKJN1/smart-campus-booking-a5 (public).
 
-## 1. Group and roles (honest disclosure)
+## 1. Group and roles
 | Member | Role / contribution | Links |
 |---|---|---|
-| Argin Bekezhan (@BKJN1) | Owner and author: chose the task, wrote the acceptance criteria, owns issues #1, #2, #4, decided on every finding, authorized the merge | Issues #1, #2, #4; PR #3 |
-| Claude (AI assistant) | Implemented the change under Argin's direction; its read-only sub-agents played the **reviewer** role | review comments on PR #3 |
+| Argin Bekezhan (@BKJN1) | Owner and author of issues #1, #2, #8 and PRs #3, #9; replied to review comments, updated the branches, merged | Issues #1, #2, #8; PR #3; PR #9 |
+| Teammate (@Bagdar-Nurlanzhan) | **Human reviewer of PR #9**: approved with a written rationale and two inline comments (a question and a nit). Her GitHub profile shows no name, so only the login is used here | review on PR #9 |
+| Claude (AI assistant, read-only sub-agents) | Helped with the implementation; the sub-agents reviewed **PR #3** | review comments on PR #3 |
 
-**Deviation:** the practice asks for a team of 2-5 and a *human* teammate as reviewer. **No second human was available**, so the review was done by AI sub-agents. GitHub shows "No reviews" (own PRs cannot be approved from the same account; the decision is in comments), and the merge was done by Claude on Argin's explicit instruction (an exception to AGENTS.md section 7). This is not a peer review and should not be read as one.
+Honest notes:
+- **PR #3 had no human reviewer.** The review there was done by AI sub-agents, GitHub shows "No reviews" (an own PR cannot be approved from the same account; decisions are in comments), and Claude did the merge on Argin's explicit instruction (an exception to AGENTS.md section 7).
+- **PR #9 was reviewed by a human before the merge** (approve + two comments, both answered, one led to a commit). This closes the human-review gap, but only for PR #9.
+- The teammate's own PR #10 (adds two unit tests) is open in this repository and has **not been reviewed yet**; it is not covered by this report.
 
 ## 2. Task 1: repository and baseline
 - Repo `BKJN1/smart-campus-booking-a5` already existed from Assignment 5 (README with setup/test commands, `.gitignore`). Checked with `git check-ignore -v`: `.env`, `.env.*`, `node_modules`, `dist` are ignored.
@@ -65,10 +69,16 @@ PR #3 (merged 2026-12-03T09:50:42Z, merge commit `03d215d`): description with pr
 - **Review 2 (AI, security / performance / tests, read-only):** 11 findings, each checked by the author; classification table is in the PR conversation. Result: 10 confirmed (of which 4 are "no finding" confirmations), 1 unverified timing. One claim from Review 1 is classified **unsupported** (`node_modules/.p13` "not covered by .gitignore": it is ignored by `.gitignore:9`).
 Nothing was accepted from an AI without checking it against code or a command.
 
+**PR #9 (human review before merge, issue #8):** extract `MAX_DURATION_MINUTES` with no behavior change. Branch `refactor/max-duration-constant`, commits `47a4fa9`, `bcdf0c8`, `54a553a`. The PR was left open until review. @Bagdar-Nurlanzhan approved (2026-12-03 17:37 UTC) with a rationale and two inline comments:
+1. *Question:* the tests still write the literal 120 because the constant is not exported; is that intentional? **Answer:** yes, the tests state AC2 independently of the implementation, and a shared constant would hide a wrong limit (the mutation check with 119 fails 9 tests). A "Design note" was added to the PR description as she asked. No code change.
+2. *Nit:* the template line is long; extract a local variable and confirm the text is unchanged. **Answer:** accepted (the line was 126 characters); `maxBookingEnd` extracted in `54a553a`; sweep against `p13-final` shows 0 decision and 0 reason-text differences, `npm run check` 41 passed.
+Merged as `a91d374` (2026-12-03 17:46 UTC); issue #8 closed. Evidence: `docs/p13/evidence/followup-8/`, screenshots `docs/p13/screenshots/gh-6-pr9-head.png`, `gh-7-pr9-review.png`.
+
 ## 7. Task 8: background-agent task
 Hypothetical, no agent was run: `docs/p13/BACKGROUND_AGENT_TASK.md` (branch `agent/issue-2-duration-tests`, one allowed file, allowed commands, 20-minute limit, no secrets / production / deploy / main merge, outputs: diff, test log, draft PR, human approval and rollback).
 
 ## 8. Task 9: gate checklist and merge
+PR #3:
 | Gate | Status |
 |---|---|
 | Issue clear and linked to the PR | yes |
@@ -80,14 +90,24 @@ Hypothetical, no agent was run: `docs/p13/BACKGROUND_AGENT_TASK.md` (branch `age
 The practice rule "if any gate fails, document NO MERGE" applies to the last gate. The author chose to proceed; the exception is recorded in PR #3.
 Final status: merged; issues #1 and #2 closed. The first `npm ci` on `main` failed with EPERM because a dev server was still running (`12a-main-check-FIRST-ATTEMPT-failed-EPERM.txt`); after stopping it the check passed (`12-main-check.txt`).
 
+PR #9:
+| Gate | Status |
+|---|---|
+| Issue clear and linked to the PR | yes (#8) |
+| Diff focused, no secrets or unrelated changes | yes (1 product file) |
+| Required tests pass, evidence visible | yes (`followup-8/02`, `06`, sweep `03`, `07`) |
+| Reviewer questions answered | yes (both threads) |
+| **Human reviewer approved before merge** | **yes** (@Bagdar-Nurlanzhan, APPROVED) |
+
 ## 9. Evidence matrix
 | Issue | Branch | Commit(s) | PR | Reviewer | Test result |
 |---|---|---|---|---|---|
 | #1 message | `fix/duration-feedback` | `6030216`, `769ea18` | #3 (merged) | AI reviewer, approve | 41/41, matrix 12/12 |
 | #2 regression test | `fix/duration-feedback` | `6c276c2`, `769ea18` | #3 (merged) | AI reviewer, approve | T22-T28: 5 fail on old code, all pass on new |
+| #8 constant refactor | `refactor/max-duration-constant` | `47a4fa9`, `bcdf0c8`, `54a553a` | #9 (merged `a91d374`) | **teammate (human): approve + 2 comments** | 41/41; sweep 0 differences; mutation 119 fails 9 |
 | #4 report | `docs/p13-report` | see PR #5 | #5 | none (docs only) | no `src/` change |
 
 Screenshots: `docs/p13/screenshots/gh-*.png` (issues, PR conversation, commits), `before-*.png`, `after-*.png`.
 
 ## 10. Reflection: what collaboration prevented or improved
-Writing the issue first fixed the acceptance criteria before any code, so "do not change decisions" became a measurable check (0 differences over 525,642 cases). The reviewer comments changed the result in three real ways: the "end time" hint could point at an end that still overlaps (reproduced with 570-691), three assertions were too weak to catch a regression, and my evidence script did not belong in the product diff. Branch + PR kept `main` untouched until the checks were green. Limits: the reviewers are AI agents of the same model family as the author, so shared blind spots are possible, and there was no independent human check. A real teammate review is the next improvement.
+Writing the issue first fixed the acceptance criteria before any code, so "do not change decisions" became a measurable check (0 differences over 525,642 cases). The reviewer comments changed the result in three real ways: the "end time" hint could point at an end that still overlaps (reproduced with 570-691), three assertions were too weak to catch a regression, and my evidence script did not belong in the product diff. Branch + PR kept `main` untouched until the checks were green. Limits: the reviewers of PR #3 were AI agents of the same model family as the author, so shared blind spots were possible and that merge had no human gate. For PR #9 a teammate reviewed before the merge: she asked why the tests keep the literal 120 (intentional, now written in a design note) and pointed at a 126-character line, which was fixed. That independent human check is what the AI reviews could not give. Her PR #10 is not covered by this report.
