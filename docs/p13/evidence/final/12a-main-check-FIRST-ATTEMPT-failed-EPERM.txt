@@ -1,0 +1,14 @@
+$ npm ci && npm run check   (main @ 03d215d = tag p13-final)
+npm error the command again as root/Administrator.
+npm error A complete log of this run can be found in: C:\Users\RBk\AppData\Local\npm-cache\_logs\2026-12-03T09_50_57_105Z-debug-0.log
+
+> vite-react-typescript-starter@0.0.0 check
+> npm run lint && npm run typecheck && npm test && npm run build
+
+
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+
+'eslint' is not recognized as an internal or external command,
+operable program or batch file.
+[exit code: 1]

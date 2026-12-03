@@ -1,0 +1,11 @@
+$ git log --format='%h %an %s' p13-baseline..p13-final --no-merges
+86eb9c3 docs: move evidence script to docs/p13/tools, widen sweep, refresh evidence (review of #3)
+769ea18 fix: word the end-time hint as the duration rule only; strengthen tests (review of #3)
+756e2df docs: add Practice 13 evidence (baseline/after outputs, screenshots, matrix)
+6c276c2 test: pin 0/120/121-minute duration behaviour and message (#2)
+6030216 fix: explain duration limit in the over-120-minute message (#1)
+
+$ git diff --stat p13-baseline..p13-final -- src package.json package-lock.json
+ src/lib/booking.test.ts | 52 +++++++++++++++++++++++++++++++++++++++++++++++++
+ src/lib/booking.ts      | 12 ++++++++++--
+ 2 files changed, 62 insertions(+), 2 deletions(-)

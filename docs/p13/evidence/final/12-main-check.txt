@@ -1,0 +1,49 @@
+$ npm ci && npm run check   (main @ 03d215d = tag p13-final; dev server stopped first)
+
+Run `npm audit` for details.
+[npm ci exit: 0]
+
+> vite-react-typescript-starter@0.0.0 check
+> npm run lint && npm run typecheck && npm test && npm run build
+
+
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 C:/Users/RBk/Downloads/A5_Bekezhan_Argin/smart-campus-booking
+
+ ✓ src/lib/time.test.ts (9 tests) 4ms
+ ✓ src/lib/booking.test.ts (28 tests) 6ms
+ ✓ src/components/resultStatus.test.ts (4 tests) 5ms
+
+ Test Files  3 passed (3)
+      Tests  41 passed (41)
+   Start at  14:52:23
+   Duration  1.06s (transform 102ms, setup 0ms, collect 222ms, tests 15ms, environment 0ms, prepare 1.92s)
+
+
+> vite-react-typescript-starter@0.0.0 build
+> vite build
+
+vite v5.4.8 building for production...
+transforming...
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 1573 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.70 kB │ gzip:  0.38 kB
+dist/assets/index-DIQxPBJx.css   14.64 kB │ gzip:  3.54 kB
+dist/assets/index-CiZytazC.js   155.87 kB │ gzip: 49.80 kB
+✓ built in 2.66s
+[exit code: 0]
