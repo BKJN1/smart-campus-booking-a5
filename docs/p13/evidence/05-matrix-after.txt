@@ -1,0 +1,21 @@
+$ npx vite-node docs/p13/tools/p13-matrix.ts   (after review changes)
+| # | case | start-end | expected | observed | reason (observed) | result |
+| 1 | duration 0 | 660-660 | unavailable | unavailable | Start time must be earlier than end time. | PASS |
+| 2 | duration 120 (boundary) | 660-780 | available | available | Room is available for the selected interval. | PASS |
+| 3 | duration 121 (issue #1) | 660-781 | unavailable | unavailable | Booking duration is 121 minutes; the maximum is 120 minutes. Shorten it by 1 minute (a 120-minute booking from this start ends at 13:00). | PASS |
+| 4 | duration 140 (plural) | 660-800 | unavailable | unavailable | Booking duration is 140 minutes; the maximum is 120 minutes. Shorten it by 20 minutes (a 120-minute booking from this start ends at 13:00). | PASS |
+| 5 | overlap, partial | 630-690 | unavailable | unavailable | Overlaps existing booking "Intro CS" (10:00–11:00). | PASS |
+| 6 | overlap, candidate inside booking | 615-645 | unavailable | unavailable | Overlaps existing booking "Intro CS" (10:00–11:00). | PASS |
+| 7 | blocked room, no conflict | 660-720 | unavailable | unavailable | This room is currently blocked and cannot be booked. | PASS |
+| 8 | adjacent after (starts at 11:00) | 660-720 | available | available | Room is available for the selected interval. | PASS |
+| 9 | adjacent before (ends at 10:00) | 570-600 | available | available | Room is available for the selected interval. | PASS |
+| 10 | 121 min AND blocked (precedence, unchanged) | 660-781 | unavailable | unavailable | Booking duration is 121 minutes; the maximum is 120 minutes. Shorten it by 1 minute (a 120-minute booking from this start ends at 13:00). | PASS |
+| 11 | 570-691: duration hint only (570-690 would overlap) | 570-691 | unavailable | unavailable | Booking duration is 121 minutes; the maximum is 120 minutes. Shorten it by 1 minute (a 120-minute booking from this start ends at 11:30). | PASS |
+| 12 | bookings unchanged after 121- and 120-minute checks | - | unchanged | unchanged | [{"id":"b1","start":600,"end":660,"label":"Intro CS"}] | PASS |
+
+DIFFERENTIAL SWEEP vs p13-baseline: 525642 (start,end,now,blocked) combinations
+decision differences (available flag): 0  <- must be 0
+reason-text differences: 112220; outside the >120-minute duration rule: 0  <- must be 0
+
+OVERALL: ALL PASS
+[exit code: 0]

@@ -80,3 +80,55 @@ describe('M1 regression: AC1 requires whole minutes (R-01/R-02)', () => {
     expect(r.reason).toMatch(/whole minutes/);
   });
 });
+
+// Issue #2: regression tests for the duration feedback introduced in Issue #1.
+// T07 above only matches /120 minutes/; these pin the full wording and the 0/120/121 boundaries.
+describe('Issue #2: duration feedback (0 / 120 / 121 minutes)', () => {
+  test('T22 (AC2) 121 minutes: rejected, reason names duration, limit, excess (singular) and the 120-minute end', () => {
+    const r = run(make({ start: 660, end: 781 }));
+    expect(r.available).toBe(false);
+    expect(r.reason).toBe(
+      'Booking duration is 121 minutes; the maximum is 120 minutes. ' +
+        'Shorten it by 1 minute (a 120-minute booking from this start ends at 13:00).',
+    );
+  });
+  test('T23 (AC2) 140 minutes: plural excess, exact wording', () => {
+    const r = run(make({ start: 660, end: 800 }));
+    expect(r.available).toBe(false);
+    expect(r.reason).toBe(
+      'Booking duration is 140 minutes; the maximum is 120 minutes. ' +
+        'Shorten it by 20 minutes (a 120-minute booking from this start ends at 13:00).',
+    );
+  });
+  test('T24 (AC2) 120 minutes is accepted with the normal success message', () => {
+    const r = run(make({ start: 660, end: 780 }));
+    expect(r.available).toBe(true);
+    expect(r.reason).toBe('Room is available for the selected interval.');
+  });
+  test('T25 (AC1) 0 minutes keeps the existing start/end message', () => {
+    const r = run(make({ start: 660, end: 660 }));
+    expect(r.available).toBe(false);
+    expect(r.reason).toBe('Start time must be earlier than end time.');
+  });
+  test('T26 (AC2) the 120-minute end follows the start (not a fixed value)', () => {
+    const r = run(make({ start: 700, end: 821, bookings: [] }));
+    expect(r.available).toBe(false);
+    expect(r.reason).toBe(
+      'Booking duration is 121 minutes; the maximum is 120 minutes. ' +
+        'Shorten it by 1 minute (a 120-minute booking from this start ends at 13:40).',
+    );
+  });
+  test('T27 (AC2/AC4) 121 minutes in a blocked room: duration message still comes first (precedence unchanged)', () => {
+    const r = run(make({ start: 660, end: 781, blocked: true }));
+    expect(r.available).toBe(false);
+    expect(r.reason).toMatch(/^Booking duration is 121 minutes/);
+  });
+  test('T28 (AC2) the hint describes the duration rule only: 570-691 gets the duration message although 570-690 overlaps', () => {
+    const long = run(make({ start: 570, end: 691 }));
+    expect(long.available).toBe(false);
+    expect(long.reason).toContain('a 120-minute booking from this start ends at 11:30');
+    const shorter = run(make({ start: 570, end: 690 }));
+    expect(shorter.available).toBe(false);
+    expect(shorter.reason).toMatch(/Overlaps existing booking/);
+  });
+});
