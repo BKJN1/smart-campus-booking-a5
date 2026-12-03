@@ -56,7 +56,7 @@ export function checkAvailability(
       reason:
         `Booking duration is ${duration} minutes; the maximum is 120 minutes. ` +
         `Shorten it by ${excess} ${excess === 1 ? 'minute' : 'minutes'} ` +
-        `(latest end time for this start: ${minutesToLabel(start + 120)}).`,
+        `(a 120-minute booking from this start ends at ${minutesToLabel(start + 120)}).`,
     };
   }
 
