@@ -48,8 +48,16 @@ export function checkAvailability(
   }
 
   // AC2: reject bookings longer than 120 minutes
-  if (end - start > 120) {
-    return { available: false, reason: 'Booking duration cannot exceed 120 minutes.' };
+  const duration = end - start;
+  if (duration > 120) {
+    const excess = duration - 120;
+    return {
+      available: false,
+      reason:
+        `Booking duration is ${duration} minutes; the maximum is 120 minutes. ` +
+        `Shorten it by ${excess} ${excess === 1 ? 'minute' : 'minutes'} ` +
+        `(latest end time for this start: ${minutesToLabel(start + 120)}).`,
+    };
   }
 
   // AC3: reject when room is blocked
