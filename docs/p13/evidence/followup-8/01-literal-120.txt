@@ -1,0 +1,2 @@
+$ grep -n "120" src/lib/booking.ts   (AC-A: only the constant definition may contain the literal)
+20:const MAX_DURATION_MINUTES = 120;

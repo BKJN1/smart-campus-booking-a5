@@ -1,0 +1,5 @@
+$ same sweep as docs/p13/tools/p13-matrix.ts but against tag p13-final (the merged state before this PR)
+DIFFERENTIAL SWEEP vs p13-final: 525642 (start,end,now,blocked) combinations
+decision differences (available flag): 0  <- must be 0
+reason-text differences: 0; outside the >120-minute duration rule: 0  <- must be 0
+OVERALL: ALL PASS
