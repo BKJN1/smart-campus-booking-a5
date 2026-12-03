@@ -16,6 +16,9 @@ export function minutesToLabel(min: number): string {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
 }
 
+/** Longest allowed booking, in minutes (AC2). The only place this number is written. */
+const MAX_DURATION_MINUTES = 120;
+
 /**
  * Evaluates all acceptance criteria for a candidate booking.
  * Pure function — never mutates existingBookings.
@@ -47,16 +50,16 @@ export function checkAvailability(
     };
   }
 
-  // AC2: reject bookings longer than 120 minutes
+  // AC2: reject bookings longer than MAX_DURATION_MINUTES
   const duration = end - start;
-  if (duration > 120) {
-    const excess = duration - 120;
+  if (duration > MAX_DURATION_MINUTES) {
+    const excess = duration - MAX_DURATION_MINUTES;
     return {
       available: false,
       reason:
-        `Booking duration is ${duration} minutes; the maximum is 120 minutes. ` +
+        `Booking duration is ${duration} minutes; the maximum is ${MAX_DURATION_MINUTES} minutes. ` +
         `Shorten it by ${excess} ${excess === 1 ? 'minute' : 'minutes'} ` +
-        `(a 120-minute booking from this start ends at ${minutesToLabel(start + 120)}).`,
+        `(a ${MAX_DURATION_MINUTES}-minute booking from this start ends at ${minutesToLabel(start + MAX_DURATION_MINUTES)}).`,
     };
   }
 
