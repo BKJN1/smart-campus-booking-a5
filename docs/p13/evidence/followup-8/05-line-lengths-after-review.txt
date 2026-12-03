@@ -1,0 +1,3 @@
+$ awk: lines longer than 100 chars in src/lib/booking.ts (after the review change)
+booking.ts:61: 101 chars
+booking.ts:77: 114 chars

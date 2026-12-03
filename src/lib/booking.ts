@@ -54,12 +54,13 @@ export function checkAvailability(
   const duration = end - start;
   if (duration > MAX_DURATION_MINUTES) {
     const excess = duration - MAX_DURATION_MINUTES;
+    const maxBookingEnd = minutesToLabel(start + MAX_DURATION_MINUTES);
     return {
       available: false,
       reason:
         `Booking duration is ${duration} minutes; the maximum is ${MAX_DURATION_MINUTES} minutes. ` +
         `Shorten it by ${excess} ${excess === 1 ? 'minute' : 'minutes'} ` +
-        `(a ${MAX_DURATION_MINUTES}-minute booking from this start ends at ${minutesToLabel(start + MAX_DURATION_MINUTES)}).`,
+        `(a ${MAX_DURATION_MINUTES}-minute booking from this start ends at ${maxBookingEnd}).`,
     };
   }
 
