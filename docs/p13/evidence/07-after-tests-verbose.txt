@@ -1,0 +1,50 @@
+$ npx vitest run --reporter=verbose   (AFTER change)
+
+ RUN  v3.2.7 C:/Users/RBk/Downloads/A5_Bekezhan_Argin/smart-campus-booking
+
+ ✓ src/lib/time.test.ts > parseMinutes (mitigation M1) > P01 accepts whole minutes 600 1ms
+ ✓ src/lib/time.test.ts > parseMinutes (mitigation M1) > P02 accepts whole minutes 0 0ms
+ ✓ src/lib/time.test.ts > parseMinutes (mitigation M1) > P03 accepts whole minutes 1440 0ms
+ ✓ src/lib/time.test.ts > parseMinutes (mitigation M1) > P04 accepts whole minutes -5 0ms
+ ✓ src/lib/time.test.ts > parseMinutes (mitigation M1) > P05 rejects 6e2 as NaN 0ms
+ ✓ src/lib/time.test.ts > parseMinutes (mitigation M1) > P06 rejects 660.9 as NaN 0ms
+ ✓ src/lib/time.test.ts > parseMinutes (mitigation M1) > P07 rejects  as NaN 0ms
+ ✓ src/lib/time.test.ts > parseMinutes (mitigation M1) > P08 rejects 12abc as NaN 0ms
+ ✓ src/lib/time.test.ts > parseMinutes (mitigation M1) > P09 rejects Infinity as NaN 0ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T01 (AC4) touching after: starts exactly when booking ends 1ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T02 (AC1) starts at now: must start strictly after now 0ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T03 (AC1) zero duration is not a booking 0ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T04 (AC1) reversed interval is invalid 0ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T05 (AC1) ends after the end of the day (1440) 0ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T06 (AC2) exactly 120 minutes is allowed 0ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T07 (AC2) 121 minutes exceeds the maximum 0ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T08 (AC4) touching before: ends exactly when booking starts 0ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T09 (AC4) partial overlap 0ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T10 (AC4) candidate contains the existing booking 0ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T11 (AC4) candidate inside the existing booking 0ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T12 (AC4) identical interval 0ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T13 (AC3) blocked room is rejected even without a conflict 0ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T14 (AC4) no existing bookings: nothing to overlap 0ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T15 (AC1) own case: one minute after now is the smallest valid start 0ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T16 (AC1/AC2) own case: ends exactly at 1440 and lasts exactly 120 minutes 0ms
+ ✓ src/lib/booking.test.ts > checkAvailability decisions > T18 (AC1) own case: missing (NaN) current time must never give Available (Practice #06 cleanup 2) 0ms
+ ✓ src/lib/booking.test.ts > AC5 data preservation > T17 (AC5) existing bookings stay unchanged after repeated checks 1ms
+ ✓ src/lib/booking.test.ts > AC5 regression for BUG-B (in-place sort) > T19 (AC5) bookings given out of order are not reordered 0ms
+ ✓ src/lib/booking.test.ts > M1 regression: AC1 requires whole minutes (R-01/R-02) > T20 (AC1) fractional start is rejected, not silently accepted 0ms
+ ✓ src/lib/booking.test.ts > M1 regression: AC1 requires whole minutes (R-01/R-02) > T21 (AC1) non-finite current time is rejected 0ms
+ ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T22 (AC2) 121 minutes: rejected, reason names duration, limit, excess (singular) and latest end 0ms
+ ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T23 (AC2) 140 minutes: plural excess 0ms
+ ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T24 (AC2) 120 minutes is accepted and carries no duration complaint 0ms
+ ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T25 (AC1) 0 minutes keeps the existing start/end message 0ms
+ ✓ src/lib/booking.test.ts > Issue #2: duration feedback (0 / 120 / 121 minutes) > T26 (AC2) latest end time follows the start (not a fixed value) 0ms
+ ✓ src/components/resultStatus.test.ts > result status view (Task 3 refactor) > S01 null result is pending ("Awaiting input") 1ms
+ ✓ src/components/resultStatus.test.ts > result status view (Task 3 refactor) > S02 available result maps to the green "Available" view 0ms
+ ✓ src/components/resultStatus.test.ts > result status view (Task 3 refactor) > S03 rejected result maps to the red "Unavailable" view 0ms
+ ✓ src/components/resultStatus.test.ts > result status view (Task 3 refactor) > S04 every status has a complete view 1ms
+
+ Test Files  3 passed (3)
+      Tests  39 passed (39)
+   Start at  14:43:34
+   Duration  1.10s (transform 112ms, setup 0ms, collect 226ms, tests 13ms, environment 0ms, prepare 338ms)
+
+[exit code: 0]

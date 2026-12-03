@@ -1,0 +1,3 @@
+[after] start=660 end=781 (121 min) -> Unavailable | Booking duration is 121 minutes; the maximum is 120 minutes. Shorten it by 1 minute (latest end time for this start: 13:00).
+[after] start=660 end=780 (120 min) -> Available | Room is available for the selected interval.
+[after] start=660 end=800 (140 min) -> Unavailable | Booking duration is 140 minutes; the maximum is 120 minutes. Shorten it by 20 minutes (latest end time for this start: 13:00).
