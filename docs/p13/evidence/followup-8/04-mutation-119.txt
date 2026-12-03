@@ -1,0 +1,13 @@
+$ MUTATION: MAX_DURATION_MINUTES = 119 (temporary, restored afterwards)
+   × checkAvailability decisions > T06 (AC2) exactly 120 minutes is allowed 8ms
+   × checkAvailability decisions > T07 (AC2) 121 minutes exceeds the maximum 1ms
+   × checkAvailability decisions > T10 (AC4) candidate contains the existing booking 1ms
+   × checkAvailability decisions > T16 (AC1/AC2) own case: ends exactly at 1440 and lasts exactly 120 minutes 0ms
+   × Issue #2: duration feedback (0 / 120 / 121 minutes) > T22 (AC2) 121 minutes: rejected, reason names duration, limit, excess (singular) and the 120-minute end 2ms
+   × Issue #2: duration feedback (0 / 120 / 121 minutes) > T23 (AC2) 140 minutes: plural excess, exact wording 1ms
+   × Issue #2: duration feedback (0 / 120 / 121 minutes) > T24 (AC2) 120 minutes is accepted with the normal success message 0ms
+   × Issue #2: duration feedback (0 / 120 / 121 minutes) > T26 (AC2) the 120-minute end follows the start (not a fixed value) 0ms
+   × Issue #2: duration feedback (0 / 120 / 121 minutes) > T28 (AC2) the hint describes the duration rule only: 570-691 gets the duration message although 570-690 overlaps 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 2 passed (3)
+      Tests  9 failed | 32 passed (41)
